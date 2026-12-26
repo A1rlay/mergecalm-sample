@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Sample app</title><body><main></main><p role="status"></p>
+<script>
+// A tiny made-up SaaS. ?break=<flow> plants one bug in that flow.
+const broken = new URLSearchParams(location.search).get('break')
+const db = JSON.parse(localStorage.db || '{"users":[{"email":"kim@example.com","password":"right-horse","plan":"Team"}],"members":[]}')
+const save = () => { localStorage.db = JSON.stringify(db) }
+const say = (t) => { document.querySelector('[role=status]').textContent = t }
+const main = document.querySelector('main')
+const field = (l, type = 'text') => `<label>${l} <input type="${type}" name="${l}"></label>`
+const screens = {
+  signup: () => { main.innerHTML = `<form>${field('Email')}${field('Password', 'password')}<button>Create account</button></form>`
+    on((v) => { if (broken !== 'signup') { db.users.push({ email: v.Email, password: v.Password, plan: 'Free' }); save() } say('Account created') }) },
+  signin: () => { main.innerHTML = `<form>${field('Email')}${field('Password', 'password')}<button>Sign in</button></form>`
+    on((v) => { const u = db.users.find((x) => x.email === v.Email); if (u && (u.password === v.Password || broken === 'signin')) { main.innerHTML = '<h1>Dashboard</h1>'; say('') } else say('Wrong email or password') }) },
+  checkout: () => { main.innerHTML = `<p>Team plan $80</p><form>${field('Coupon')}<button>Apply</button></form><p><label>Total <output>$80</output></label></p><button id="pay">Pay</button>`
+    on((v) => { if (v.Coupon === 'SAVE10') document.querySelector('output').textContent = broken === 'checkout' ? '$64' : '$72'; say('Coupon applied') })
+    document.querySelector('#pay').onclick = () => say('Payment complete') },
+  invite: () => { main.innerHTML = `<form>${field('Email')}<button>Invite member</button></form><ul>${db.members.map((m) => `<li>${m.email} ${m.role}</li>`).join('')}</ul>`
+    on((v) => { db.members.push({ email: v.Email, role: broken === 'invite' ? 'Admin' : 'Member' }); save(); screens.invite(); say('Invite sent') }) },
+  cancel: () => { main.innerHTML = `<p>Current plan: <strong>${db.users[0].plan}</strong></p><button>Cancel plan</button>`
+    main.querySelector('button').onclick = () => { if (broken !== 'cancel') { db.users[0].plan = 'Free'; save() } say('Plan cancelled') } },
+}
+const on = (fn) => { main.querySelector('form').onsubmit = (e) => { e.preventDefault(); fn(Object.fromEntries(new FormData(e.target))) } }
+screens[new URLSearchParams(location.search).get('flow') || 'signin']()
+</script></body></html>

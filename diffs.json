@@ -1,0 +1,188 @@
+{
+ "signup": [
+  {
+   "text": "test('signup', async ({ page }) => {",
+   "add": false
+  },
+  {
+   "text": "  await page.goto(url('signup'))",
+   "add": false
+  },
+  {
+   "text": "  await page.getByLabel('Email').fill('new@example.com')",
+   "add": false
+  },
+  {
+   "text": "  await page.getByLabel('Password').fill('long-enough')",
+   "add": false
+  },
+  {
+   "text": "  await page.getByRole('button', { name: 'Create account' }).click()",
+   "add": false
+  },
+  {
+   "text": "  await expect(page.getByText('Account created')).toBeVisible()",
+   "add": false
+  },
+  {
+   "text": "  await page.goto(url('signin'))",
+   "add": true
+  },
+  {
+   "text": "  await page.getByLabel('Email').fill('new@example.com')",
+   "add": true
+  },
+  {
+   "text": "  await page.getByLabel('Password').fill('long-enough')",
+   "add": true
+  },
+  {
+   "text": "  await page.getByRole('button', { name: 'Sign in' }).click()",
+   "add": true
+  },
+  {
+   "text": "  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()",
+   "add": true
+  },
+  {
+   "text": "})",
+   "add": false
+  }
+ ],
+ "signin": [
+  {
+   "text": "test('signin', async ({ page }) => {",
+   "add": false
+  },
+  {
+   "text": "  await page.goto(url('signin'))",
+   "add": false
+  },
+  {
+   "text": "  await page.getByLabel('Email').fill('kim@example.com')",
+   "add": false
+  },
+  {
+   "text": "  await page.getByLabel('Password').fill('wrong-horse')",
+   "add": true
+  },
+  {
+   "text": "  await page.getByRole('button', { name: 'Sign in' }).click()",
+   "add": true
+  },
+  {
+   "text": "  await expect(page.getByText('Wrong email or password')).toBeVisible()",
+   "add": true
+  },
+  {
+   "text": "  await page.getByLabel('Password').fill('right-horse')",
+   "add": false
+  },
+  {
+   "text": "  await page.getByRole('button', { name: 'Sign in' }).click()",
+   "add": false
+  },
+  {
+   "text": "  await expect(page.getByRole('heading', { name: 'Dashboard' })).toBeVisible()",
+   "add": false
+  },
+  {
+   "text": "})",
+   "add": false
+  }
+ ],
+ "checkout": [
+  {
+   "text": "test('checkout', async ({ page }) => {",
+   "add": false
+  },
+  {
+   "text": "  await page.goto(url('checkout'))",
+   "add": false
+  },
+  {
+   "text": "  await page.getByLabel('Coupon').fill('SAVE10')",
+   "add": false
+  },
+  {
+   "text": "  await page.getByRole('button', { name: 'Apply' }).click()",
+   "add": false
+  },
+  {
+   "text": "  await expect(page.getByLabel('Total')).toHaveText('$72')",
+   "add": true
+  },
+  {
+   "text": "  await page.getByRole('button', { name: 'Pay' }).click()",
+   "add": false
+  },
+  {
+   "text": "  await expect(page.getByText('Payment complete')).toBeVisible()",
+   "add": false
+  },
+  {
+   "text": "})",
+   "add": false
+  }
+ ],
+ "invite": [
+  {
+   "text": "test('invite', async ({ page }) => {",
+   "add": false
+  },
+  {
+   "text": "  await page.goto(url('invite'))",
+   "add": false
+  },
+  {
+   "text": "  await page.getByLabel('Email').fill('sam@example.com')",
+   "add": false
+  },
+  {
+   "text": "  await page.getByRole('button', { name: 'Invite member' }).click()",
+   "add": false
+  },
+  {
+   "text": "  await expect(page.getByText('Invite sent')).toBeVisible()",
+   "add": false
+  },
+  {
+   "text": "  await expect(page.getByRole('listitem')).toHaveText('sam@example.com Member')",
+   "add": true
+  },
+  {
+   "text": "})",
+   "add": false
+  }
+ ],
+ "cancel": [
+  {
+   "text": "test('cancel', async ({ page }) => {",
+   "add": false
+  },
+  {
+   "text": "  await page.goto(url('cancel'))",
+   "add": false
+  },
+  {
+   "text": "  await page.getByRole('button', { name: 'Cancel plan' }).click()",
+   "add": false
+  },
+  {
+   "text": "  await expect(page.getByText('Plan cancelled')).toBeVisible()",
+   "add": false
+  },
+  {
+   "text": "  await page.reload()",
+   "add": true
+  },
+  {
+   "text": "  await expect(page.getByText('Current plan')).toHaveText('Current plan: Free')",
+   "add": true
+  },
+  {
+   "text": "})",
+   "add": false
+  }
+ ]
+}

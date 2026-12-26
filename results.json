@@ -1,0 +1,248 @@
+{
+ "healthy": {
+  "weak": {
+   "signup": {
+    "status": "passed"
+   },
+   "signin": {
+    "status": "passed"
+   },
+   "checkout": {
+    "status": "passed"
+   },
+   "invite": {
+    "status": "passed"
+   },
+   "cancel": {
+    "status": "passed"
+   }
+  },
+  "strong": {
+   "signup": {
+    "status": "passed"
+   },
+   "signin": {
+    "status": "passed"
+   },
+   "checkout": {
+    "status": "passed"
+   },
+   "invite": {
+    "status": "passed"
+   },
+   "cancel": {
+    "status": "passed"
+   }
+  }
+ },
+ "signup": {
+  "weak": {
+   "signup": {
+    "status": "passed"
+   },
+   "signin": {
+    "status": "passed"
+   },
+   "checkout": {
+    "status": "passed"
+   },
+   "invite": {
+    "status": "passed"
+   },
+   "cancel": {
+    "status": "passed"
+   }
+  },
+  "strong": {
+   "signup": {
+    "status": "failed",
+    "error": [
+     "Error: expect(locator).toBeVisible() failed",
+     "Locator: getByRole('heading', { name: 'Dashboard' })",
+     "Expected: visible",
+     "Error: element(s) not found"
+    ]
+   },
+   "signin": {
+    "status": "passed"
+   },
+   "checkout": {
+    "status": "passed"
+   },
+   "invite": {
+    "status": "passed"
+   },
+   "cancel": {
+    "status": "passed"
+   }
+  }
+ },
+ "signin": {
+  "weak": {
+   "signup": {
+    "status": "passed"
+   },
+   "signin": {
+    "status": "passed"
+   },
+   "checkout": {
+    "status": "passed"
+   },
+   "invite": {
+    "status": "passed"
+   },
+   "cancel": {
+    "status": "passed"
+   }
+  },
+  "strong": {
+   "signup": {
+    "status": "passed"
+   },
+   "signin": {
+    "status": "failed",
+    "error": [
+     "Error: expect(locator).toBeVisible() failed",
+     "Locator: getByText('Wrong email or password')",
+     "Expected: visible",
+     "Error: element(s) not found"
+    ]
+   },
+   "checkout": {
+    "status": "passed"
+   },
+   "invite": {
+    "status": "passed"
+   },
+   "cancel": {
+    "status": "passed"
+   }
+  }
+ },
+ "checkout": {
+  "weak": {
+   "signup": {
+    "status": "passed"
+   },
+   "signin": {
+    "status": "passed"
+   },
+   "checkout": {
+    "status": "passed"
+   },
+   "invite": {
+    "status": "passed"
+   },
+   "cancel": {
+    "status": "passed"
+   }
+  },
+  "strong": {
+   "signup": {
+    "status": "passed"
+   },
+   "signin": {
+    "status": "passed"
+   },
+   "checkout": {
+    "status": "failed",
+    "error": [
+     "Error: expect(locator).toHaveText(expected) failed",
+     "Locator:  getByLabel('Total')",
+     "Expected: \"$72\"",
+     "Received: \"$64\""
+    ]
+   },
+   "invite": {
+    "status": "passed"
+   },
+   "cancel": {
+    "status": "passed"
+   }
+  }
+ },
+ "invite": {
+  "weak": {
+   "signup": {
+    "status": "passed"
+   },
+   "signin": {
+    "status": "passed"
+   },
+   "checkout": {
+    "status": "passed"
+   },
+   "invite": {
+    "status": "passed"
+   },
+   "cancel": {
+    "status": "passed"
+   }
+  },
+  "strong": {
+   "signup": {
+    "status": "passed"
+   },
+   "signin": {
+    "status": "passed"
+   },
+   "checkout": {
+    "status": "passed"
+   },
+   "invite": {
+    "status": "failed",
+    "error": [
+     "Error: expect(locator).toHaveText(expected) failed",
+     "Locator:  getByRole('listitem')",
+     "Expected: \"sam@example.com Member\"",
+     "Received: \"sam@example.com Admin\""
+    ]
+   },
+   "cancel": {
+    "status": "passed"
+   }
+  }
+ },
+ "cancel": {
+  "weak": {
+   "signup": {
+    "status": "passed"
+   },
+   "signin": {
+    "status": "passed"
+   },
+   "checkout": {
+    "status": "passed"
+   },
+   "invite": {
+    "status": "passed"
+   },
+   "cancel": {
+    "status": "passed"
+   }
+  },
+  "strong": {
+   "signup": {
+    "status": "passed"
+   },
+   "signin": {
+    "status": "passed"
+   },
+   "checkout": {
+    "status": "passed"
+   },
+   "invite": {
+    "status": "passed"
+   },
+   "cancel": {
+    "status": "failed",
+    "error": [
+     "Error: expect(locator).toHaveText(expected) failed",
+     "Locator:  getByText('Current plan')",
+     "Expected: \"Current plan: Free\"",
+     "Received: \"Current plan: Team\""
+    ]
+   }
+  }
+ }
+}

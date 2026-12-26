@@ -1,0 +1,14 @@
+{
+  "name": "mergecalm-sample",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1"
+  },
+  "scripts": {
+    "record": "node record.mjs",
+    "diffs": "node diffs.mjs"
+  }
+}
